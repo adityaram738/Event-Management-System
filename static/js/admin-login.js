@@ -1,83 +1,81 @@
 document.addEventListener('DOMContentLoaded', () => {
+    const form = document.getElementById('adminLoginForm');
+    const email = document.getElementById('adminEmail');
+    const password = document.getElementById('adminPassword');
 
-  const form = document.getElementById('adminLoginForm');
+    const emailError = document.getElementById('adminEmailError');
+    const passwordError = document.getElementById('adminPasswordError');
+    const message = document.getElementById('adminMessage');
 
-  const email = document.getElementById('adminEmail');
-  const password = document.getElementById('adminPassword');
+    const togglePassword = document.getElementById('toggleAdminPassword');
 
-  const emailError = document.getElementById('adminEmailError');
-  const passwordError = document.getElementById('adminPasswordError');
-  const message = document.getElementById('adminMessage');
+    const SESSION_KEY = 'eventhub_admin_demo_session';
 
-  const togglePassword = document.getElementById('toggleAdminPassword');
-
-  // Show or hide admin password
-  togglePassword.addEventListener('click', function () {
-
-    const show = password.type === 'password';
-
-    password.type = show ? 'text' : 'password';
-
-    this.textContent = show ? 'Hide' : 'Show';
-
-  });
-
-  // Admin login validation
-  form.addEventListener('submit', function (event) {
-
-    event.preventDefault();
-
-    emailError.textContent = '';
-    passwordError.textContent = '';
-    message.textContent = '';
-
-    let valid = true;
-
-    const emailValue = email.value.trim();
-
-    // Validate email
-    if (!emailValue) {
-
-      emailError.textContent =
-        'Enter your admin email address.';
-
-      valid = false;
-
-    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
-
-      emailError.textContent =
-        'Enter a valid email address.';
-
-      valid = false;
-
+    // If already signed in during this browser tab, open admin dashboard.
+    if (sessionStorage.getItem(SESSION_KEY) === 'active') {
+        window.location.replace('admin_dashboard.html');
+        return;
     }
 
-    // Validate password
-    if (!password.value) {
-
-      passwordError.textContent =
-        'Enter your password.';
-
-      valid = false;
-
+    // Show or hide password.
+    if (togglePassword) {
+        togglePassword.addEventListener('click', function () {
+            const show = password.type === 'password';
+            password.type = show ? 'text' : 'password';
+            this.textContent = show ? 'Hide' : 'Show';
+        });
     }
 
-    // Demo login
-    if (valid) {
+    form.addEventListener('submit', function (event) {
+        event.preventDefault();
 
-      message.style.color = '#27845f';
+        emailError.textContent = '';
+        passwordError.textContent = '';
+        message.textContent = '';
 
-      message.textContent =
-        'Demo login accepted. Redirecting to admin dashboard...';
+        let valid = true;
+        const emailValue = email.value.trim();
 
-      setTimeout(() => {
+        if (!emailValue) {
+            emailError.textContent = 'Enter your admin email address.';
+            valid = false;
+        } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailValue)) {
+            emailError.textContent = 'Enter a valid email address.';
+            valid = false;
+        }
 
-        window.location.href = 'admin_dashboard.html';
+        if (!password.value) {
+            passwordError.textContent = 'Enter your password.';
+            valid = false;
+        }
 
-      }, 500);
+        if (valid) {
+            // Temporary frontend demo session.
+            sessionStorage.setItem(SESSION_KEY, 'active');
 
-    }
+            message.style.color = '#27845f';
+            message.textContent =
+                'Demo sign-in successful. Redirecting...';
 
-  });
+            const allowedPages = [
+                'admin_dashboard.html',
+                'create_event.html',
+                'manage_events.html',
+                'manage_registrations.html',
+                'reports_analytics.html',
+                'admin_settings.html'
+            ];
 
+            const requestedPage =
+                new URLSearchParams(window.location.search).get('next');
+
+            const destination = allowedPages.includes(requestedPage)
+                ? requestedPage
+                : 'admin_dashboard.html';
+
+            setTimeout(() => {
+                window.location.replace(destination);
+            }, 400);
+        }
+    });
 });
