@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>My Registrations | EventHub</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+  <link rel="stylesheet" href="../static/css/registrations.css">
+</head>
+<body class="registrations-page">
+<header class="registrations-header">
+  <a class="brand" href="index.html"><span class="brand-mark">E</span><span>event<span class="brand-accent">hub</span></span></a>
+  <nav><a href="student_dashboard.html">Dashboard</a><a class="active" href="my_registrations.html">My registrations</a><a href="index.html#events">Explore events</a></nav>
+  <a class="profile-chip" href="student_dashboard.html"><span>AS</span> Adithya</a>
+</header>
+
+<main class="registrations-main">
+  <section class="page-heading">
+    <div>
+      <span class="page-kicker">YOUR EVENT ACTIVITY</span>
+      <h1>My <span>registrations.</span></h1>
+      <p>Keep track of the events you've joined and what's coming up.</p>
+    </div>
+    <a class="explore-button" href="index.html#events">Explore events <span>↗</span></a>
+  </section>
+
+  <section class="registration-summary">
+    <article><span class="summary-icon purple">▤</span><div><small>TOTAL REGISTRATIONS</small><strong>03</strong></div></article>
+    <article><span class="summary-icon teal">◷</span><div><small>UPCOMING</small><strong>02</strong></div></article>
+    <article><span class="summary-icon orange">✓</span><div><small>COMPLETED</small><strong>01</strong></div></article>
+  </section>
+
+  <section class="registration-list-section">
+    <div class="list-heading">
+      <div><span class="page-kicker">YOUR LIST</span><h2>Registered events</h2></div>
+      <label class="filter-label" for="statusFilter">Filter
+        <select id="statusFilter">
+          <option value="all">All registrations</option>
+          <option value="upcoming">Upcoming</option>
+          <option value="completed">Completed</option>
+        </select>
+      </label>
+    </div>
+
+    <div class="registration-list" id="registrationList">
+      <article class="registration-card" data-status="upcoming" data-search="innovation technology summit">
+        <div class="registration-art art-tech"><span>TECHNOLOGY</span><strong>01</strong></div>
+        <div class="registration-info">
+          <div class="registration-meta"><span class="status upcoming">UPCOMING</span><span class="reference">REGISTRATION #EH-001</span></div>
+          <h3>Innovation &amp; Technology Summit</h3>
+          <p>Explore emerging ideas, connect with curious minds and learn what's next.</p>
+          <div class="event-facts"><span>⌖ Venue to be announced</span><span>◷ Date to be announced</span></div>
+        </div>
+        <div class="registration-actions"><a href="event_details.html">View details →</a><span class="confirmed">✓ Registered</span></div>
+      </article>
+
+      <article class="registration-card" data-status="upcoming" data-search="colours culture fest">
+        <div class="registration-art art-culture"><span>CULTURE</span><strong>02</strong></div>
+        <div class="registration-info">
+          <div class="registration-meta"><span class="status upcoming">UPCOMING</span><span class="reference">REGISTRATION #EH-002</span></div>
+          <h3>Colours of Culture Fest</h3>
+          <p>A gathering of music, performance, art and creative expression.</p>
+          <div class="event-facts"><span>⌖ Venue to be announced</span><span>◷ Date to be announced</span></div>
+        </div>
+        <div class="registration-actions"><a href="event_details.html">View details →</a><span class="confirmed">✓ Registered</span></div>
+      </article>
+
+      <article class="registration-card" data-status="completed" data-search="creative skills workshop">
+        <div class="registration-art art-workshop"><span>WORKSHOP</span><strong>03</strong></div>
+        <div class="registration-info">
+          <div class="registration-meta"><span class="status completed-status">COMPLETED</span><span class="reference">REGISTRATION #EH-003</span></div>
+          <h3>Creative Skills Workshop</h3>
+          <p>Build practical skills through a focused, hands-on learning session.</p>
+          <div class="event-facts"><span>⌖ Venue to be announced</span><span>◷ Sample past event</span></div>
+        </div>
+        <div class="registration-actions"><a href="event_details.html">View details →</a><span class="completed-label">✓ Attended</span></div>
+      </article>
+    </div>
+
+    <div class="empty-state" id="emptyState" hidden>No registrations match this filter.</div>
+    <p class="sample-note">Illustrative sample records only. Actual registration details and statuses will be loaded from the project database during backend integration.</p>
+  </section>
+
+  <footer class="registrations-footer"><span>EventHub · Event Management System</span><a href="student_dashboard.html">← Back to dashboard</a></footer>
+</main>
+<script src="../static/js/registrations.js"></script>
+</body>
+</html>
