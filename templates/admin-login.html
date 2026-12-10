@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Admin Login | EventHub</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+  <link rel="stylesheet" href="../static/css/auth.css">
+  <link rel="stylesheet" href="../static/css/admin-auth.css">
+</head>
+<body class="auth-page">
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">E</span><span>event<span class="brand-accent">hub</span></span></a>
+  <nav class="auth-nav"><a href="index.html">Home</a><a href="login.html">Student login</a><a class="nav-active" href="admin-login.html">Admin</a></nav>
+</header>
+<main class="auth-layout admin-auth-layout">
+  <section class="auth-visual">
+    <span class="eyebrow"><i></i> EVENTHUB MANAGEMENT</span>
+    <h1>Make every<br><span>event happen.</span></h1>
+    <p>Manage event listings, coordinate registrations and help create memorable experiences for your community.</p>
+    <div class="visual-note"><div class="avatar-stack"><span>E</span><span>H</span><span>+</span></div><div><strong>Your event workspace.</strong><small>Tools to plan, manage and keep things moving.</small></div></div>
+    <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><b class="visual-star">✦</b>
+  </section>
+  <section class="auth-panel">
+    <div class="auth-card admin-auth-card">
+      <div class="mobile-brand"><span class="brand-mark">E</span></div>
+      <span class="form-kicker">RESTRICTED ACCESS</span>
+      <h2>Admin login</h2>
+      <p class="form-subtitle">Sign in with your administrator credentials to manage EventHub.</p>
+      <div class="admin-notice"><span>盾</span><p>This area is intended for authorized event administrators only.</p></div>
+      <form id="adminLoginForm" novalidate>
+        <div class="form-field">
+          <label for="adminEmail">Admin email</label>
+          <input id="adminEmail" name="email" type="email" placeholder="admin@example.com" autocomplete="username">
+          <small class="field-error" id="adminEmailError"></small>
+        </div>
+        <div class="form-field">
+          <label for="adminPassword">Password</label>
+          <div class="password-wrap"><input id="adminPassword" name="password" type="password" placeholder="Enter your admin password" autocomplete="current-password"><button class="toggle-password" type="button" id="toggleAdminPassword">Show</button></div>
+          <small class="field-error" id="adminPasswordError"></small>
+        </div>
+        <button class="primary-button admin-submit" type="submit">Access dashboard <span>→</span></button>
+        <p class="form-message" id="adminMessage" role="status" aria-live="polite"></p>
+      </form>
+      <p class="switch-auth">Are you a student? <a href="login.html">Student login</a></p>
+      <div class="auth-divider"><span>EVENTHUB</span></div>
+      <a class="admin-link" href="index.html">← Back to homepage</a>
+    </div>
+    <p class="legal-note">Admin access will be verified by the backend authentication system.</p>
+  </section>
+</main>
+<script src="../static/js/admin-login.js"></script>
+</body>
+</html>

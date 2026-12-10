@@ -1,0 +1,6 @@
+body.auth-page .admin-notice{display:flex;align-items:center;gap:11px;padding:12px 13px;margin:0 0 23px;border:1px solid #e9e3ff;border-radius:10px;background:#f8f6ff}
+body.auth-page .admin-notice>span{display:grid;place-items:center;flex:0 0 29px;height:29px;border-radius:9px;background:#eee9ff;color:#7053df;font-size:15px}
+body.auth-page .admin-notice p{margin:0;color:#706b83;font-size:11px;line-height:1.5}
+body.auth-page .admin-auth-card{max-width:430px}
+body.auth-page .admin-submit{margin-top:8px}
+body.auth-page .admin-auth-card .switch-auth{margin:22px 0 18px}
