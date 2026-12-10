@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Create Account | EventHub</title>
+  <link rel="stylesheet" href="../static/css/style.css">
+  <link rel="stylesheet" href="../static/css/auth.css">
+  <link rel="stylesheet" href="../static/css/register.css">
+</head>
+<body class="auth-page">
+<header class="site-header">
+  <a class="brand" href="index.html"><span class="brand-mark">E</span><span>event<span class="brand-accent">hub</span></span></a>
+  <nav class="auth-nav"><a href="index.html">Home</a><a href="login.html">Log in</a><a class="nav-signup nav-active-button" href="register.html">Sign up</a></nav>
+</header>
+<main class="auth-layout register-layout">
+  <section class="auth-visual">
+    <span class="eyebrow"><i></i> MAKE ROOM FOR SOMETHING GREAT</span>
+    <h1>Your next<br><span>chapter starts here.</span></h1>
+    <p>Create your EventHub account to explore campus events, connect with people and keep track of every registration.</p>
+    <div class="visual-note"><div class="avatar-stack"><span>A</span><span>R</span><span>S</span><span>+</span></div><div><strong>Be part of the moment.</strong><small>One account. A world of experiences.</small></div></div>
+    <div class="visual-orbit orbit-one"></div><div class="visual-orbit orbit-two"></div><b class="visual-star">✦</b>
+  </section>
+  <section class="auth-panel register-panel">
+    <div class="auth-card register-card">
+      <div class="mobile-brand"><span class="brand-mark">E</span></div>
+      <span class="form-kicker">GET STARTED</span>
+      <h2>Create your account</h2>
+      <p class="form-subtitle">Join EventHub and find your next memorable experience.</p>
+      <form id="studentRegisterForm" novalidate>
+        <div class="register-grid">
+          <div class="form-field"><label for="fullName">Full name</label><input id="fullName" name="fullName" type="text" placeholder="Enter your full name" autocomplete="name"><small class="field-error" id="nameError"></small></div>
+          <div class="form-field"><label for="usn">USN</label><input id="usn" name="usn" type="text" placeholder="e.g. 1BM25AI001"><small class="field-error" id="usnError"></small></div>
+          <div class="form-field"><label for="department">Department</label><select id="department" name="department"><option value="">Select department</option><option>Artificial Intelligence and Machine Learning</option><option>Computer Science and Engineering</option><option>Information Science and Engineering</option><option>Electronics and Communication</option><option>Mechanical Engineering</option><option>Electrical and Electronics</option><option>Civil Engineering</option><option>Other</option></select><small class="field-error" id="departmentError"></small></div>
+          <div class="form-field"><label for="email">Email address</label><input id="email" name="email" type="email" placeholder="you@example.com" autocomplete="email"><small class="field-error" id="emailError"></small></div>
+          <div class="form-field"><label for="password">Password</label><div class="password-wrap"><input id="password" name="password" type="password" placeholder="Create a password" autocomplete="new-password"><button class="toggle-password" type="button" data-target="password">Show</button></div><small class="field-error" id="passwordError"></small></div>
+          <div class="form-field"><label for="confirmPassword">Confirm password</label><div class="password-wrap"><input id="confirmPassword" name="confirmPassword" type="password" placeholder="Re-enter password" autocomplete="new-password"><button class="toggle-password" type="button" data-target="confirmPassword">Show</button></div><small class="field-error" id="confirmError"></small></div>
+        </div>
+        <label class="terms-label"><input id="terms" type="checkbox"><span>I agree to the EventHub terms and responsible-use policy.</span></label>
+        <small class="field-error" id="termsError"></small>
+        <button class="primary-button register-submit" type="submit">Create account <span>→</span></button>
+        <p class="form-message" id="registerMessage" role="status" aria-live="polite"></p>
+      </form>
+      <p class="switch-auth">Already have an account? <a href="login.html">Log in</a></p>
+    </div>
+    <p class="legal-note">Your details will be handled by the application when backend services are connected.</p>
+  </section>
+</main>
+<script src="../static/js/register.js"></script>
+</body>
+</html>
