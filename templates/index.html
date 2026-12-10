@@ -1,170 +1,535 @@
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Discover events, explore details and register through the Event Management System.">
+
   <title>Event Management System | Discover Events</title>
+
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="../static/css/style.css">
 </head>
+
 <body>
+
+  <!-- NAVIGATION -->
   <nav class="navbar navbar-expand-lg navbar-light fixed-top site-navbar">
     <div class="container">
-      <a class="navbar-brand brand-mark" href="/" aria-label="Event Management System home">
+
+      <a class="navbar-brand brand-mark" href="index.html" aria-label="EventHub Home">
         <span class="brand-icon">E</span>
         <span>event<span class="brand-accent">hub</span></span>
       </a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+
+      <button class="navbar-toggler" type="button"
+        data-bs-toggle="collapse"
+        data-bs-target="#mainNavigation"
+        aria-controls="mainNavigation"
+        aria-expanded="false"
+        aria-label="Toggle navigation">
+
         <span class="navbar-toggler-icon"></span>
       </button>
+
       <div class="collapse navbar-collapse" id="mainNavigation">
+
         <ul class="navbar-nav mx-auto mb-2 mb-lg-0">
-          <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
-          <li class="nav-item"><a class="nav-link" href="#events">Explore events</a></li>
-          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item">
+            <a class="nav-link active" href="#home">Home</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#events">Explore events</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#about">About</a>
+          </li>
+
+          <li class="nav-item">
+            <a class="nav-link" href="#contact">Contact</a>
+          </li>
         </ul>
+
         <div class="nav-actions d-flex gap-2">
-          <a class="btn btn-login" href="/student/login">Log in</a>
-          <a class="btn btn-primary-custom" href="/student/register">Sign up</a>
+
+          <!-- FIXED LOGIN LINK -->
+          <a class="btn btn-login" href="login.html">
+            Log in
+          </a>
+
+          <!-- FIXED SIGNUP LINK -->
+          <a class="btn btn-primary-custom" href="register.html">
+            Sign up
+          </a>
+
         </div>
       </div>
     </div>
   </nav>
 
+
   <main>
+
+    <!-- HERO SECTION -->
     <section class="hero-section" id="home">
+
       <div class="hero-glow hero-glow-one"></div>
       <div class="hero-glow hero-glow-two"></div>
+
       <div class="container position-relative">
+
         <div class="row align-items-center gy-5">
+
           <div class="col-lg-7">
-            <div class="eyebrow"><span class="eyebrow-dot"></span> YOUR EVENTS, ALL IN ONE PLACE</div>
-            <h1>Make every<br><span class="gradient-text">event count.</span></h1>
-            <p class="hero-copy">Discover what's happening, find experiences that inspire you, and save your place in just a few clicks.</p>
+
+            <div class="eyebrow">
+              <span class="eyebrow-dot"></span>
+              YOUR EVENTS, ALL IN ONE PLACE
+            </div>
+
+            <h1>
+              Make every<br>
+              <span class="gradient-text">event count.</span>
+            </h1>
+
+            <p class="hero-copy">
+              Discover what's happening, find experiences that inspire you,
+              and save your place in just a few clicks.
+            </p>
+
             <div class="hero-actions d-flex flex-wrap gap-3">
-              <a class="btn btn-primary-custom btn-lg" href="#events">Explore events <span aria-hidden="true">↗</span></a>
-              <a class="btn btn-outline-light btn-lg" href="/student/register">Create an account</a>
+
+              <a class="btn btn-primary-custom btn-lg" href="#events">
+                Explore events <span aria-hidden="true">↗</span>
+              </a>
+
+              <!-- FIXED CREATE ACCOUNT LINK -->
+              <a class="btn btn-outline-light btn-lg" href="register.html">
+                Create an account
+              </a>
+
             </div>
+
             <div class="hero-proof">
-              <div class="proof-avatars" aria-hidden="true"><span> A </span><span> R </span><span> S </span><span> + </span></div>
-              <p><strong>One simple platform</strong><br><span>for discovering and managing events</span></p>
-            </div>
-          </div>
-          <div class="col-lg-5">
-            <div class="hero-feature-card">
-              <div class="feature-card-top"><span class="live-pill"><span></span> EVENT SPOTLIGHT</span><span class="sparkle">✦</span></div>
-              <div class="spotlight-art"><div class="spotlight-orbit orbit-one"></div><div class="spotlight-orbit orbit-two"></div><div class="spotlight-center">✦</div><span class="art-label art-label-one">IDEAS</span><span class="art-label art-label-two">PEOPLE</span><span class="art-label art-label-three">EXPERIENCES</span></div>
-              <div class="spotlight-details">
-                <span class="small-label">PLAN SOMETHING GREAT</span>
-                <h3>Find your next<br>memorable moment.</h3>
-                <p>Browse events by interest, date or category.</p>
-                <a href="#events" class="spotlight-link">Find an event <span aria-hidden="true">→</span></a>
+
+              <div class="proof-avatars" aria-hidden="true">
+                <span>A</span>
+                <span>R</span>
+                <span>S</span>
+                <span>+</span>
               </div>
+
+              <p>
+                <strong>One simple platform</strong><br>
+                <span>for discovering and managing events</span>
+              </p>
+
             </div>
+
           </div>
+
+
+          <div class="col-lg-5">
+
+            <div class="hero-feature-card">
+
+              <div class="feature-card-top">
+                <span class="live-pill">
+                  <span></span> EVENT SPOTLIGHT
+                </span>
+                <span class="sparkle">✦</span>
+              </div>
+
+              <div class="spotlight-art">
+
+                <div class="spotlight-orbit orbit-one"></div>
+                <div class="spotlight-orbit orbit-two"></div>
+
+                <div class="spotlight-center">✦</div>
+
+                <span class="art-label art-label-one">IDEAS</span>
+                <span class="art-label art-label-two">PEOPLE</span>
+                <span class="art-label art-label-three">EXPERIENCES</span>
+
+              </div>
+
+              <div class="spotlight-details">
+
+                <span class="small-label">PLAN SOMETHING GREAT</span>
+
+                <h3>
+                  Find your next<br>
+                  memorable moment.
+                </h3>
+
+                <p>Browse events by interest, date or category.</p>
+
+                <a href="#events" class="spotlight-link">
+                  Find an event <span aria-hidden="true">→</span>
+                </a>
+
+              </div>
+
+            </div>
+
+          </div>
+
         </div>
-        <div class="hero-bottom-note"><span class="scroll-line"></span> SCROLL TO EXPLORE</div>
+
+        <div class="hero-bottom-note">
+          <span class="scroll-line"></span>
+          SCROLL TO EXPLORE
+        </div>
+
       </div>
     </section>
 
+
+    <!-- EVENTS SECTION -->
     <section class="events-section section-pad" id="events">
+
       <div class="container">
+
         <div class="section-heading d-flex flex-column flex-lg-row justify-content-between align-items-lg-end gap-4">
+
           <div>
             <div class="section-kicker">WHAT'S HAPPENING</div>
-            <h2>Explore <span class="heading-accent">events.</span></h2>
-            <p class="section-description">A first look at events you can discover on the platform.</p>
+
+            <h2>
+              Explore <span class="heading-accent">events.</span>
+            </h2>
+
+            <p class="section-description">
+              A first look at events you can discover on the platform.
+            </p>
           </div>
+
           <div class="event-search-wrap">
-            <label class="visually-hidden" for="eventSearch">Search events</label>
+
+            <label class="visually-hidden" for="eventSearch">
+              Search events
+            </label>
+
             <span class="search-icon" aria-hidden="true">⌕</span>
-            <input id="eventSearch" class="form-control event-search" type="search" placeholder="Search events..." autocomplete="off">
+
+            <input
+              id="eventSearch"
+              class="form-control event-search"
+              type="search"
+              placeholder="Search events..."
+              autocomplete="off">
+
           </div>
+
         </div>
 
+
+        <!-- CATEGORY FILTERS -->
         <div class="filter-row" role="group" aria-label="Filter events by category">
-          <button class="filter-chip active" type="button" data-filter="all">All events</button>
-          <button class="filter-chip" type="button" data-filter="technology">Technology</button>
-          <button class="filter-chip" type="button" data-filter="culture">Culture</button>
-          <button class="filter-chip" type="button" data-filter="workshop">Workshop</button>
+
+          <button class="filter-chip active" type="button" data-filter="all">
+            All events
+          </button>
+
+          <button class="filter-chip" type="button" data-filter="technology">
+            Technology
+          </button>
+
+          <button class="filter-chip" type="button" data-filter="culture">
+            Culture
+          </button>
+
+          <button class="filter-chip" type="button" data-filter="workshop">
+            Workshop
+          </button>
+
         </div>
 
-        <!-- These are demonstration cards. The backend teammate can replace them with a Flask/Jinja events loop. -->
+
+        <!-- EVENT CARDS -->
+        <!-- Demo content: backend will later populate these from MySQL -->
+
         <div class="row g-4" id="eventGrid">
-          <div class="col-md-6 col-lg-4 event-item" data-category="technology" data-search="innovation technology summit ideas networking">
+
+
+          <!-- EVENT 1 -->
+          <div class="col-md-6 col-lg-4 event-item"
+            data-category="technology"
+            data-search="innovation technology summit ideas networking">
+
             <article class="event-card h-100">
-              <div class="event-art art-tech"><span class="art-top-tag">FEATURED</span><div class="art-visual tech-visual"><span class="tech-orbit"></span><span class="tech-core">⌘</span><span class="tech-star star-a">✦</span><span class="tech-star star-b">✧</span></div><span class="art-caption">IDEAS INTO IMPACT</span></div>
+
+              <div class="event-art art-tech">
+
+                <span class="art-top-tag">FEATURED</span>
+
+                <div class="art-visual tech-visual">
+                  <span class="tech-orbit"></span>
+                  <span class="tech-core">⌘</span>
+                  <span class="tech-star star-a">✦</span>
+                  <span class="tech-star star-b">✧</span>
+                </div>
+
+                <span class="art-caption">IDEAS INTO IMPACT</span>
+
+              </div>
+
+
               <div class="event-card-body">
-                <div class="event-meta"><span class="category-tag tag-tech">TECHNOLOGY</span><span class="event-date">DATE TBA</span></div>
+
+                <div class="event-meta">
+                  <span class="category-tag tag-tech">TECHNOLOGY</span>
+                  <span class="event-date">DATE TBA</span>
+                </div>
+
                 <h3>Innovation &amp; Technology Summit</h3>
-                <p>Explore emerging ideas, connect with curious minds and learn what's next.</p>
-                <div class="event-footer"><span class="event-venue">⌖ <span>Venue to be announced</span></span><a href="/events/1" class="text-link">View details <span aria-hidden="true">→</span></a></div>
+
+                <p>
+                  Explore emerging ideas, connect with curious minds
+                  and learn what's next.
+                </p>
+
+                <div class="event-footer">
+
+                  <span class="event-venue">
+                    ⌖ <span>Venue to be announced</span>
+                  </span>
+
+                  <a href="#events" class="text-link">
+                    View details <span aria-hidden="true">→</span>
+                  </a>
+
+                </div>
+
               </div>
+
             </article>
           </div>
 
-          <div class="col-md-6 col-lg-4 event-item" data-category="culture" data-search="culture fest music dance creative celebration">
+
+          <!-- EVENT 2 -->
+          <div class="col-md-6 col-lg-4 event-item"
+            data-category="culture"
+            data-search="culture fest music dance creative celebration">
+
             <article class="event-card h-100">
-              <div class="event-art art-culture"><span class="art-top-tag">CULTURE</span><div class="culture-visual"><span class="culture-sun"></span><span class="culture-word">CREATE<br>TOGETHER</span><span class="culture-ring ring-a"></span><span class="culture-ring ring-b"></span></div><span class="art-caption">A CELEBRATION OF TALENT</span></div>
+
+              <div class="event-art art-culture">
+
+                <span class="art-top-tag">CULTURE</span>
+
+                <div class="culture-visual">
+                  <span class="culture-sun"></span>
+                  <span class="culture-word">CREATE<br>TOGETHER</span>
+                  <span class="culture-ring ring-a"></span>
+                  <span class="culture-ring ring-b"></span>
+                </div>
+
+                <span class="art-caption">A CELEBRATION OF TALENT</span>
+
+              </div>
+
+
               <div class="event-card-body">
-                <div class="event-meta"><span class="category-tag tag-culture">CULTURE</span><span class="event-date">DATE TBA</span></div>
+
+                <div class="event-meta">
+                  <span class="category-tag tag-culture">CULTURE</span>
+                  <span class="event-date">DATE TBA</span>
+                </div>
+
                 <h3>Colours of Culture Fest</h3>
-                <p>A gathering of music, performance, art and creative expression.</p>
-                <div class="event-footer"><span class="event-venue">⌖ <span>Venue to be announced</span></span><a href="/events/2" class="text-link">View details <span aria-hidden="true">→</span></a></div>
+
+                <p>
+                  A gathering of music, performance, art
+                  and creative expression.
+                </p>
+
+                <div class="event-footer">
+
+                  <span class="event-venue">
+                    ⌖ <span>Venue to be announced</span>
+                  </span>
+
+                  <a href="#events" class="text-link">
+                    View details <span aria-hidden="true">→</span>
+                  </a>
+
+                </div>
+
               </div>
+
             </article>
           </div>
 
-          <div class="col-md-6 col-lg-4 event-item" data-category="workshop" data-search="design workshop learning skills practical session">
+
+          <!-- EVENT 3 -->
+          <div class="col-md-6 col-lg-4 event-item"
+            data-category="workshop"
+            data-search="design workshop learning skills practical session">
+
             <article class="event-card h-100">
-              <div class="event-art art-workshop"><span class="art-top-tag">LEARN</span><div class="workshop-visual"><span class="workshop-window window-one"></span><span class="workshop-window window-two"></span><span class="workshop-cursor">↗</span><span class="workshop-scribble">MAKE<br>IT<br>HAPPEN</span></div><span class="art-caption">LEARN BY DOING</span></div>
-              <div class="event-card-body">
-                <div class="event-meta"><span class="category-tag tag-workshop">WORKSHOP</span><span class="event-date">DATE TBA</span></div>
-                <h3>Creative Skills Workshop</h3>
-                <p>Build practical skills through a focused, hands-on learning session.</p>
-                <div class="event-footer"><span class="event-venue">⌖ <span>Venue to be announced</span></span><a href="/events/3" class="text-link">View details <span aria-hidden="true">→</span></a></div>
+
+              <div class="event-art art-workshop">
+
+                <span class="art-top-tag">LEARN</span>
+
+                <div class="workshop-visual">
+                  <span class="workshop-window window-one"></span>
+                  <span class="workshop-window window-two"></span>
+                  <span class="workshop-cursor">↗</span>
+                  <span class="workshop-scribble">MAKE<br>IT<br>HAPPEN</span>
+                </div>
+
+                <span class="art-caption">LEARN BY DOING</span>
+
               </div>
+
+
+              <div class="event-card-body">
+
+                <div class="event-meta">
+                  <span class="category-tag tag-workshop">WORKSHOP</span>
+                  <span class="event-date">DATE TBA</span>
+                </div>
+
+                <h3>Creative Skills Workshop</h3>
+
+                <p>
+                  Build practical skills through a focused,
+                  hands-on learning session.
+                </p>
+
+                <div class="event-footer">
+
+                  <span class="event-venue">
+                    ⌖ <span>Venue to be announced</span>
+                  </span>
+
+                  <a href="#events" class="text-link">
+                    View details <span aria-hidden="true">→</span>
+                  </a>
+
+                </div>
+
+              </div>
+
             </article>
           </div>
+
         </div>
-        <div class="empty-state d-none" id="emptyState">No events match your search. Try another keyword or category.</div>
-        <p class="demo-note">Demo content: event names, dates and venues will be populated from the project database during integration.</p>
+
+
+        <div class="empty-state d-none" id="emptyState">
+          No events match your search. Try another keyword or category.
+        </div>
+
+        <p class="demo-note">
+          Demo content: event names, dates and venues will be populated
+          from the project database during integration.
+        </p>
+
       </div>
     </section>
 
+
+    <!-- ABOUT SECTION -->
     <section class="about-section section-pad" id="about">
+
       <div class="container">
+
         <div class="about-panel">
+
           <div class="row align-items-center gy-4">
+
             <div class="col-lg-7">
-              <div class="section-kicker light-kicker">ABOUT THE PLATFORM</div>
-              <h2>Less time organizing.<br><span>More time experiencing.</span></h2>
-              <p>Event Management System brings event discovery, registration and event administration into one organized place.</p>
-            </div>
-            <div class="col-lg-5">
-              <div class="about-points">
-                <div class="about-point"><span class="point-number">01</span><div><strong>Discover events</strong><small>Explore events and their details.</small></div></div>
-                <div class="about-point"><span class="point-number">02</span><div><strong>Register easily</strong><small>Keep your event registrations organized.</small></div></div>
-                <div class="about-point"><span class="point-number">03</span><div><strong>Manage in one place</strong><small>Give administrators a clear event overview.</small></div></div>
+
+              <div class="section-kicker light-kicker">
+                ABOUT THE PLATFORM
               </div>
+
+              <h2>
+                Less time organizing.<br>
+                <span>More time experiencing.</span>
+              </h2>
+
+              <p>
+                Event Management System brings event discovery,
+                registration and event administration into one organized place.
+              </p>
+
             </div>
+
+
+            <div class="col-lg-5">
+
+              <div class="about-points">
+
+                <div class="about-point">
+                  <span class="point-number">01</span>
+                  <div>
+                    <strong>Discover events</strong>
+                    <small>Explore events and their details.</small>
+                  </div>
+                </div>
+
+                <div class="about-point">
+                  <span class="point-number">02</span>
+                  <div>
+                    <strong>Register easily</strong>
+                    <small>Keep your event registrations organized.</small>
+                  </div>
+                </div>
+
+                <div class="about-point">
+                  <span class="point-number">03</span>
+                  <div>
+                    <strong>Manage in one place</strong>
+                    <small>Give administrators a clear event overview.</small>
+                  </div>
+                </div>
+
+              </div>
+
+            </div>
+
           </div>
+
         </div>
+
       </div>
+
     </section>
+
   </main>
 
+
+  <!-- FOOTER -->
   <footer class="site-footer" id="contact">
+
     <div class="container footer-inner">
-      <a class="navbar-brand brand-mark footer-brand" href="#home"><span class="brand-icon">E</span><span>event<span class="brand-accent">hub</span></span></a>
+
+      <a class="navbar-brand brand-mark footer-brand" href="index.html">
+        <span class="brand-icon">E</span>
+        <span>event<span class="brand-accent">hub</span></span>
+      </a>
+
       <p>Event Management System · A DBMS project</p>
-      <a href="mailto:events@example.com" class="footer-contact">Contact project team ↗</a>
+
+      <a href="mailto:events@example.com" class="footer-contact">
+        Contact project team ↗
+      </a>
+
     </div>
+
   </footer>
 
+
+  <!-- SCRIPTS -->
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
   <script src="../static/js/main.js"></script>
+
 </body>
 </html>
