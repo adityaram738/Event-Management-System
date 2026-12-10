@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Profile & Settings | EventHub</title>
+  <link rel="stylesheet" href="../static/css/admin-settings.css">
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="admin_dashboard.html"><span class="brand-mark">E</span><span>EventHub<small>ADMIN PANEL</small></span></a>
+    <p class="nav-label">WORKSPACE</p>
+    <nav>
+      <a href="admin_dashboard.html" class="nav-link"><span>▦</span> Overview</a>
+      <a href="manage_events.html" class="nav-link"><span>◷</span> Manage events</a>
+      <a href="create_event.html" class="nav-link"><span>＋</span> Create event</a>
+      <a href="manage_registrations.html" class="nav-link"><span>♙</span> Registrations</a>
+      <a href="reports_analytics.html" class="nav-link"><span>▥</span> Reports & analytics</a>
+      <a href="admin_settings.html" class="nav-link active"><span>⚙</span> Profile & settings</a>
+      <a href="index.html" class="nav-link"><span>⌂</span> View website</a>
+    </nav>
+    <div class="sidebar-user"><span class="avatar">A</span><div><strong>Administrator</strong><small>EventHub Admin</small></div><a href="admin-login.html" title="Log out">↗</a></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+      <div><span class="eyebrow">ACCOUNT MANAGEMENT</span><h1>Profile & settings</h1></div>
+      <a class="back-link" href="admin_dashboard.html">← Dashboard</a>
+    </header>
+
+    <section class="intro">
+      <h2>Administrator account</h2>
+      <p>Manage your account details and preferences for the EventHub administration portal.</p>
+    </section>
+
+    <section class="settings-layout">
+      <aside class="settings-nav">
+        <a class="settings-tab active" href="#profile"><span>♙</span> Profile information</a>
+        <a class="settings-tab" href="#security"><span>♢</span> Security</a>
+        <a class="settings-tab" href="#notifications"><span>♧</span> Notifications</a>
+        <a class="settings-tab" href="#preferences"><span>⚙</span> Preferences</a>
+      </aside>
+
+      <div class="settings-content">
+        <section class="settings-card" id="profile">
+          <div class="card-heading"><div><h2>Profile information</h2><p>Update the details associated with your administrator account.</p></div><span class="heading-icon">♙</span></div>
+          <div class="profile-summary"><div class="profile-avatar" id="avatarPreview">A</div><div><strong id="previewName">Administrator</strong><small>EventHub Administrator</small></div></div>
+          <form id="profileForm">
+            <div class="field-grid">
+              <label>Full name<input id="adminName" value="Administrator" required maxlength="70"></label>
+              <label>Admin email<input id="adminEmail" type="email" value="admin@eventhub.edu" required></label>
+              <label>Contact number<input id="adminPhone" type="tel" placeholder="Enter contact number" pattern="[0-9+() -]{7,18}"></label>
+              <label>Role<input value="Super Administrator" disabled></label>
+            </div>
+            <div class="form-actions"><button type="reset" class="secondary-btn">Reset</button><button type="submit" class="primary-btn">Save profile</button></div>
+          </form>
+        </section>
+
+        <section class="settings-card" id="security">
+          <div class="card-heading"><div><h2>Security</h2><p>Review the security options for your administrator account.</p></div><span class="heading-icon">♢</span></div>
+          <div class="security-row"><div><strong>Password</strong><small>Change your administrator password through the secure account service.</small></div><button type="button" class="outline-btn" id="passwordButton">Change password</button></div>
+          <div class="security-row"><div><strong>Login protection</strong><small>Additional authentication options can be configured by the backend team.</small></div><span class="status-pill">Backend setup required</span></div>
+        </section>
+
+        <section class="settings-card" id="notifications">
+          <div class="card-heading"><div><h2>Notifications</h2><p>Choose which admin updates you would like to receive.</p></div><span class="heading-icon">♧</span></div>
+          <label class="toggle-row"><span><strong>New event registrations</strong><small>Receive an update when a student registers for an event.</small></span><input type="checkbox" id="newRegistration" checked><i></i></label>
+          <label class="toggle-row"><span><strong>New event submissions</strong><small>Receive an update when a new event is created.</small></span><input type="checkbox" id="newEvent" checked><i></i></label>
+          <label class="toggle-row"><span><strong>Weekly activity summary</strong><small>Receive a weekly overview of event activity.</small></span><input type="checkbox" id="weeklySummary"><i></i></label>
+        </section>
+
+        <section class="settings-card" id="preferences">
+          <div class="card-heading"><div><h2>Preferences</h2><p>Set your preferred display options.</p></div><span class="heading-icon">⚙</span></div>
+          <div class="field-grid">
+            <label>Language<select id="language"><option>English</option><option>ಕನ್ನಡ</option><option>हिन्दी</option></select></label>
+            <label>Date format<select id="dateFormat"><option value="DD MMM YYYY">18 Dec 2026</option><option value="DD/MM/YYYY">18/12/2026</option><option value="YYYY-MM-DD">2026-12-18</option></select></label>
+          </div>
+          <div class="form-actions"><button type="button" class="primary-btn" id="savePreferences">Save preferences</button></div>
+        </section>
+        <p class="demo-note">Frontend demonstration only. Profile, security, and notification preferences are not saved to the database.</p>
+      </div>
+    </section>
+  </main>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../static/js/admin-settings.js"></script>
+</body>
+</html>
