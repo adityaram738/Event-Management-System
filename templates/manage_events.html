@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Events | EventHub Admin</title>
+  <link rel="stylesheet" href="../static/css/manage-events.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="admin_dashboard.html"><span class="brand-mark">E</span><span>EventHub <small>ADMIN PANEL</small></span></a>
+      <div class="side-label">WORKSPACE</div>
+      <nav>
+        <a class="side-link" href="admin_dashboard.html"><span>▦</span> Overview</a>
+        <a class="side-link active" href="manage_events.html"><span>◷</span> Manage events</a>
+        <a class="side-link" href="create_event.html"><span>＋</span> Create event</a>
+        <a class="side-link" href="index.html"><span>⌂</span> View website</a>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="admin-avatar">A</div>
+        <div><strong>Administrator</strong><small>EventHub Admin</small></div>
+        <a class="logout" href="admin-login.html" title="Log out">↗</a>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open menu">☰</button>
+        <div><span class="eyebrow">EVENT MANAGEMENT</span><h1>Manage events</h1></div>
+        <a class="primary-btn" href="create_event.html"><span>＋</span> Create event</a>
+      </header>
+
+      <section class="intro-row">
+        <div><h2>Your event portfolio</h2><p>Review, update, and organize all events listed on EventHub.</p></div>
+        <div class="updated-note"><span class="live-dot"></span> Demo data · Frontend preview</div>
+      </section>
+
+      <section class="stats-grid">
+        <article class="stat-card"><div class="stat-icon purple">▣</div><div><span>Total events</span><strong id="totalCount">6</strong><small>Across all categories</small></div></article>
+        <article class="stat-card"><div class="stat-icon green">◉</div><div><span>Published</span><strong id="publishedCount">4</strong><small>Visible to students</small></div></article>
+        <article class="stat-card"><div class="stat-icon amber">◷</div><div><span>Drafts</span><strong id="draftCount">2</strong><small>Not published yet</small></div></article>
+        <article class="stat-card"><div class="stat-icon blue">♙</div><div><span>Total registrations</span><strong>428</strong><small>Sample dashboard figure</small></div></article>
+      </section>
+
+      <section class="panel">
+        <div class="panel-heading">
+          <div><h2>All events</h2><p>Search and filter your event listings.</p></div>
+          <div class="toolbar">
+            <label class="search-box"><span>⌕</span><input id="searchInput" type="search" placeholder="Search events..." aria-label="Search events"></label>
+            <select id="statusFilter" aria-label="Filter by status"><option value="all">All statuses</option><option value="Published">Published</option><option value="Draft">Draft</option></select>
+            <select id="categoryFilter" aria-label="Filter by category"><option value="all">All categories</option><option>Technology</option><option>Workshop</option><option>Cultural</option><option>Sports</option></select>
+          </div>
+        </div>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>EVENT</th><th>CATEGORY</th><th>DATE</th><th>REGISTRATIONS</th><th>STATUS</th><th class="actions-heading">ACTIONS</th></tr></thead>
+            <tbody id="eventsTable">
+              <tr data-name="Tech Summit 2026" data-category="Technology" data-status="Published"><td><div class="event-cell"><span class="event-thumb purple-bg">TS</span><div><strong>Tech Summit 2026</strong><small>Innovation & future technology</small></div></div></td><td>Technology</td><td>18 Dec 2026</td><td><strong>124</strong> / 200</td><td><span class="status published">Published</span></td><td><div class="actions"><button class="action-btn edit-btn" data-action="edit">Edit</button><button class="action-btn delete-btn" data-action="delete">Delete</button></div></td></tr>
+              <tr data-name="Design Thinking Workshop" data-category="Workshop" data-status="Published"><td><div class="event-cell"><span class="event-thumb orange-bg">DT</span><div><strong>Design Thinking Workshop</strong><small>Build solutions through creativity</small></div></div></td><td>Workshop</td><td>20 Dec 2026</td><td><strong>68</strong> / 80</td><td><span class="status published">Published</span></td><td><div class="actions"><button class="action-btn edit-btn" data-action="edit">Edit</button><button class="action-btn delete-btn" data-action="delete">Delete</button></div></td></tr>
+              <tr data-name="Campus Cultural Fest" data-category="Cultural" data-status="Published"><td><div class="event-cell"><span class="event-thumb pink-bg">CF</span><div><strong>Campus Cultural Fest</strong><small>Music, dance & performances</small></div></div></td><td>Cultural</td><td>22 Dec 2026</td><td><strong>176</strong> / 300</td><td><span class="status published">Published</span></td><td><div class="actions"><button class="action-btn edit-btn" data-action="edit">Edit</button><button class="action-btn delete-btn" data-action="delete">Delete</button></div></td></tr>
+              <tr data-name="AI & Machine Learning Talk" data-category="Technology" data-status="Draft"><td><div class="event-cell"><span class="event-thumb blue-bg">AI</span><div><strong>AI & Machine Learning Talk</strong><small>Industry insights and applications</small></div></div></td><td>Technology</td><td>28 Dec 2026</td><td><strong>0</strong> / 100</td><td><span class="status draft">Draft</span></td><td><div class="actions"><button class="action-btn edit-btn" data-action="edit">Edit</button><button class="action-btn delete-btn" data-action="delete">Delete</button></div></td></tr>
+              <tr data-name="Web Development Bootcamp" data-category="Workshop" data-status="Draft"><td><div class="event-cell"><span class="event-thumb green-bg">WB</span><div><strong>Web Development Bootcamp</strong><small>Hands-on HTML, CSS & JavaScript</small></div></div></td><td>Workshop</td><td>05 Jan 2027</td><td><strong>0</strong> / 60</td><td><span class="status draft">Draft</span></td><td><div class="actions"><button class="action-btn edit-btn" data-action="edit">Edit</button><button class="action-btn delete-btn" data-action="delete">Delete</button></div></td></tr>
+              <tr data-name="Inter-Department Sports Meet" data-category="Sports" data-status="Published"><td><div class="event-cell"><span class="event-thumb teal-bg">SM</span><div><strong>Inter-Department Sports Meet</strong><small>Compete and represent your department</small></div></div></td><td>Sports</td><td>10 Jan 2027</td><td><strong>60</strong> / 150</td><td><span class="status published">Published</span></td><td><div class="actions"><button class="action-btn edit-btn" data-action="edit">Edit</button><button class="action-btn delete-btn" data-action="delete">Delete</button></div></td></tr>
+            </tbody>
+          </table>
+          <div class="empty-state" id="emptyState" hidden><span>⌕</span><strong>No events found</strong><p>Try changing your search or filters.</p></div>
+        </div>
+        <div class="table-footer"><span id="resultCount">Showing 6 events</span><span>EventHub Admin · Sample content</span></div>
+      </section>
+      <p class="footnote">This is a frontend demonstration. Changes made here stay in the browser and are not saved to the database yet.</p>
+    </main>
+  </div>
+
+  <div class="modal-backdrop" id="editModal" hidden>
+    <section class="edit-modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal-header"><div><span class="eyebrow">EVENT DETAILS</span><h2 id="modalTitle">Edit event</h2></div><button class="close-modal" id="closeModal" aria-label="Close">×</button></div>
+      <form id="editForm">
+        <label>Event name<input id="editName" required maxlength="80"></label>
+        <label>Category<select id="editCategory"><option>Technology</option><option>Workshop</option><option>Cultural</option><option>Sports</option></select></label>
+        <label>Event date<input id="editDate" type="text" required placeholder="e.g. 18 Dec 2026"></label>
+        <label>Status<select id="editStatus"><option>Published</option><option>Draft</option></select></label>
+        <div class="modal-actions"><button type="button" class="secondary-btn" id="cancelEdit">Cancel</button><button type="submit" class="primary-btn">Save changes</button></div>
+      </form>
+    </section>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="../static/js/manage-events.js"></script>
+</body>
+</html>
