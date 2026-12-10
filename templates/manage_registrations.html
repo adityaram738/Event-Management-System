@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Manage Registrations | EventHub Admin</title>
+  <link rel="stylesheet" href="../static/css/manage-registrations.css">
+</head>
+<body>
+<div class="layout">
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="admin_dashboard.html"><span class="brand-icon">E</span><span>EventHub<small>ADMIN PANEL</small></span></a>
+    <p class="nav-caption">WORKSPACE</p>
+    <nav>
+      <a href="admin_dashboard.html" class="nav-link"><span>▦</span> Overview</a>
+      <a href="manage_events.html" class="nav-link"><span>◷</span> Manage events</a>
+      <a href="create_event.html" class="nav-link"><span>＋</span> Create event</a>
+      <a href="manage_registrations.html" class="nav-link active"><span>♙</span> Registrations</a>
+      <a href="index.html" class="nav-link"><span>⌂</span> View website</a>
+    </nav>
+    <div class="sidebar-user"><span class="avatar">A</span><div><strong>Administrator</strong><small>EventHub Admin</small></div><a href="admin-login.html" title="Log out">↗</a></div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <button class="menu-toggle" id="menuToggle" aria-label="Toggle navigation">☰</button>
+      <div><span class="eyebrow">EVENT MANAGEMENT</span><h1>Registrations</h1></div>
+      <a class="outline-btn" href="admin_dashboard.html">← Dashboard</a>
+    </header>
+
+    <section class="page-intro">
+      <div><h2>Manage student registrations</h2><p>Review attendees, check registration details, and update registration status.</p></div>
+      <div class="demo-tag"><i></i> Frontend demo data</div>
+    </section>
+
+    <section class="stats">
+      <article class="stat-card"><span class="stat-icon violet">♙</span><div><small>Total registrations</small><strong id="totalCount">8</strong><em>Across all events</em></div></article>
+      <article class="stat-card"><span class="stat-icon green">✓</span><div><small>Confirmed</small><strong id="confirmedCount">5</strong><em>Approved attendees</em></div></article>
+      <article class="stat-card"><span class="stat-icon amber">◷</span><div><small>Pending</small><strong id="pendingCount">2</strong><em>Awaiting review</em></div></article>
+      <article class="stat-card"><span class="stat-icon red">×</span><div><small>Cancelled</small><strong id="cancelledCount">1</strong><em>Cancelled entries</em></div></article>
+    </section>
+
+    <section class="panel">
+      <div class="panel-head">
+        <div><h2>All registrations</h2><p>Search by student, USN, or event name.</p></div>
+        <div class="filters">
+          <label class="search"><span>⌕</span><input id="searchInput" type="search" placeholder="Search registrations..." aria-label="Search registrations"></label>
+          <select id="eventFilter" aria-label="Filter by event"><option value="all">All events</option><option>Tech Summit 2026</option><option>Design Thinking Workshop</option><option>Campus Cultural Fest</option><option>Inter-Department Sports Meet</option></select>
+          <select id="statusFilter" aria-label="Filter by status"><option value="all">All statuses</option><option>Confirmed</option><option>Pending</option><option>Cancelled</option></select>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>STUDENT</th><th>EVENT</th><th>REGISTERED ON</th><th>USN</th><th>STATUS</th><th>ACTION</th></tr></thead>
+          <tbody id="registrationRows">
+            <tr data-student="Riya Sharma" data-usn="1BM25AI014" data-event="Tech Summit 2026" data-status="Confirmed" data-email="riya.sharma@college.edu" data-dept="Artificial Intelligence"><td><div class="student"><span class="student-avatar lavender">RS</span><div><strong>Riya Sharma</strong><small>riya.sharma@college.edu</small></div></div></td><td>Tech Summit 2026</td><td>10 Dec 2026</td><td>1BM25AI014</td><td><span class="status confirmed">Confirmed</span></td><td><button class="view-btn">View details</button></td></tr>
+            <tr data-student="Arjun Rao" data-usn="1BM25AI022" data-event="Design Thinking Workshop" data-status="Pending" data-email="arjun.rao@college.edu" data-dept="Artificial Intelligence"><td><div class="student"><span class="student-avatar peach">AR</span><div><strong>Arjun Rao</strong><small>arjun.rao@college.edu</small></div></div></td><td>Design Thinking Workshop</td><td>11 Dec 2026</td><td>1BM25AI022</td><td><span class="status pending">Pending</span></td><td><button class="view-btn">View details</button></td></tr>
+            <tr data-student="Meera Nair" data-usn="1BM25CS031" data-event="Campus Cultural Fest" data-status="Confirmed" data-email="meera.nair@college.edu" data-dept="Computer Science"><td><div class="student"><span class="student-avatar mint">MN</span><div><strong>Meera Nair</strong><small>meera.nair@college.edu</small></div></div></td><td>Campus Cultural Fest</td><td>09 Dec 2026</td><td>1BM25CS031</td><td><span class="status confirmed">Confirmed</span></td><td><button class="view-btn">View details</button></td></tr>
+            <tr data-student="Karan Patel" data-usn="1BM25EC009" data-event="Tech Summit 2026" data-status="Cancelled" data-email="karan.patel@college.edu" data-dept="Electronics"><td><div class="student"><span class="student-avatar blue">KP</span><div><strong>Karan Patel</strong><small>karan.patel@college.edu</small></div></div></td><td>Tech Summit 2026</td><td>08 Dec 2026</td><td>1BM25EC009</td><td><span class="status cancelled">Cancelled</span></td><td><button class="view-btn">View details</button></td></tr>
+            <tr data-student="Sneha Kulkarni" data-usn="1BM25AI006" data-event="Inter-Department Sports Meet" data-status="Confirmed" data-email="sneha.k@college.edu" data-dept="Artificial Intelligence"><td><div class="student"><span class="student-avatar rose">SK</span><div><strong>Sneha Kulkarni</strong><small>sneha.k@college.edu</small></div></div></td><td>Inter-Department Sports Meet</td><td>12 Dec 2026</td><td>1BM25AI006</td><td><span class="status confirmed">Confirmed</span></td><td><button class="view-btn">View details</button></td></tr>
+            <tr data-student="Dev Malhotra" data-usn="1BM25ME018" data-event="Tech Summit 2026" data-status="Pending" data-email="dev.m@college.edu" data-dept="Mechanical"><td><div class="student"><span class="student-avatar gold">DM</span><div><strong>Dev Malhotra</strong><small>dev.m@college.edu</small></div></div></td><td>Tech Summit 2026</td><td>12 Dec 2026</td><td>1BM25ME018</td><td><span class="status pending">Pending</span></td><td><button class="view-btn">View details</button></td></tr>
+            <tr data-student="Ananya Das" data-usn="1BM25AI019" data-event="Campus Cultural Fest" data-status="Confirmed" data-email="ananya.das@college.edu" data-dept="Artificial Intelligence"><td><div class="student"><span class="student-avatar mint">AD</span><div><strong>Ananya Das</strong><small>ananya.das@college.edu</small></div></div></td><td>Campus Cultural Fest</td><td>07 Dec 2026</td><td>1BM25AI019</td><td><span class="status confirmed">Confirmed</span></td><td><button class="view-btn">View details</button></td></tr>
+            <tr data-student="Vikram Singh" data-usn="1BM25CV027" data-event="Design Thinking Workshop" data-status="Confirmed" data-email="vikram.s@college.edu" data-dept="Civil Engineering"><td><div class="student"><span class="student-avatar blue">VS</span><div><strong>Vikram Singh</strong><small>vikram.s@college.edu</small></div></div></td><td>Design Thinking Workshop</td><td>06 Dec 2026</td><td>1BM25CV027</td><td><span class="status confirmed">Confirmed</span></td><td><button class="view-btn">View details</button></td></tr>
+          </tbody>
+        </table>
+        <div class="empty" id="emptyState" hidden><span>⌕</span><strong>No registrations found</strong><p>Try another search or filter.</p></div>
+      </div>
+      <footer class="table-footer"><span id="resultCount">Showing 8 registrations</span><span>Sample records for UI preview</span></footer>
+    </section>
+    <p class="note">Frontend preview only. Registration records and status updates are not connected to the database yet.</p>
+  </main>
+</div>
+
+<div class="modal-backdrop" id="detailsModal" hidden>
+  <section class="modal" role="dialog" aria-modal="true" aria-labelledby="detailsTitle">
+    <header><div><span class="eyebrow">REGISTRATION RECORD</span><h2 id="detailsTitle">Student details</h2></div><button id="closeModal" class="close" aria-label="Close">×</button></header>
+    <div class="detail-grid">
+      <div><small>Student name</small><strong id="detailName">—</strong></div>
+      <div><small>USN</small><strong id="detailUsn">—</strong></div>
+      <div><small>Email address</small><strong id="detailEmail">—</strong></div>
+      <div><small>Department</small><strong id="detailDept">—</strong></div>
+      <div class="full"><small>Registered event</small><strong id="detailEvent">—</strong></div>
+      <div class="full"><small>Registration status</small><select id="detailStatus"><option>Confirmed</option><option>Pending</option><option>Cancelled</option></select></div>
+    </div>
+    <footer><button class="cancel-btn" id="dismissModal">Close</button><button class="save-btn" id="saveStatus">Update status</button></footer>
+  </section>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../static/js/manage-registrations.js"></script>
+</body>
+</html>
