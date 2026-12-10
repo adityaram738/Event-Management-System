@@ -1,27 +1,44 @@
 document.addEventListener('DOMContentLoaded', () => {
+
   const sidebar = document.getElementById('sidebar');
+
   const menuToggle = document.getElementById('menuToggle');
-  const toast = document.getElementById('toastMessage');
 
-  menuToggle.addEventListener('click', () => sidebar.classList.toggle('open'));
+  // Open and close admin sidebar
+  if (menuToggle && sidebar) {
 
-  document.querySelectorAll('.side-link[href^="#"]').forEach(link => {
-    link.addEventListener('click', () => sidebar.classList.remove('open'));
-  });
+    menuToggle.addEventListener('click', () => {
 
-  function showToast(message) {
-    toast.textContent = message;
-    toast.classList.add('show');
-    window.setTimeout(() => toast.classList.remove('show'), 2600);
+      sidebar.classList.toggle('open');
+
+    });
+
   }
 
-  document.getElementById('createEventButton').addEventListener('click', () => {
-    showToast('Create Event form will be available on the next admin page.');
+  // Close sidebar after selecting a page
+  document.querySelectorAll('.side-link').forEach(link => {
+
+    link.addEventListener('click', () => {
+
+      if (sidebar) {
+
+        sidebar.classList.remove('open');
+
+      }
+
+    });
+
   });
 
+  // Open Manage Events when View is clicked
   document.querySelectorAll('.table-action').forEach(button => {
+
     button.addEventListener('click', () => {
-      showToast(`Selected: ${button.dataset.event}. Event editing will be connected during integration.`);
+
+      window.location.href = 'manage_events.html';
+
     });
+
   });
+
 });

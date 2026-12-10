@@ -1,13 +1,36 @@
-const menuToggle = document.getElementById('menuToggle');
-const sidebar = document.getElementById('dashboardSidebar');
+document.addEventListener('DOMContentLoaded', () => {
 
-if (menuToggle && sidebar) {
-  menuToggle.addEventListener('click', () => {
-    sidebar.classList.toggle('open');
-  });
-}
+  const menuToggle = document.getElementById('menuToggle');
 
-// Close the mobile menu after selecting a navigation item.
-sidebar?.querySelectorAll('.sidebar-link').forEach(link => {
-  link.addEventListener('click', () => sidebar.classList.remove('open'));
+  const sidebar = document.getElementById('dashboardSidebar');
+
+  // Open and close mobile sidebar
+  if (menuToggle && sidebar) {
+
+    menuToggle.addEventListener('click', () => {
+
+      sidebar.classList.toggle('open');
+
+    });
+
+  }
+
+  // Close sidebar after selecting a navigation item
+  if (sidebar) {
+
+    const navigationLinks =
+      sidebar.querySelectorAll('.sidebar-link');
+
+    navigationLinks.forEach(link => {
+
+      link.addEventListener('click', () => {
+
+        sidebar.classList.remove('open');
+
+      });
+
+    });
+
+  }
+
 });

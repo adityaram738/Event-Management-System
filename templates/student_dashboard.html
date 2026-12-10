@@ -8,135 +8,319 @@
   <link rel="stylesheet" href="../static/css/dashboard.css">
 </head>
 <body class="dashboard-page">
+
   <header class="dashboard-topbar">
-    <a class="brand" href="index.html"><span class="brand-mark">E</span><span>event<span class="brand-accent">hub</span></span></a>
+    <a class="brand" href="index.html">
+      <span class="brand-mark">E</span>
+      <span>event<span class="brand-accent">hub</span></span>
+    </a>
+
     <div class="topbar-right">
       <span class="topbar-greeting">Student workspace</span>
-      <button class="profile-button" type="button" aria-label="Student profile"><span class="profile-avatar">AS</span><span class="profile-name">Adithya</span></button>
-      <button class="menu-toggle" id="menuToggle" type="button" aria-label="Toggle navigation">☰</button>
+
+      <a class="profile-button"
+         href="student_profile.html"
+         aria-label="Open student profile">
+        <span class="profile-avatar">AS</span>
+        <span class="profile-name">Adithya</span>
+      </a>
+
+      <button class="menu-toggle"
+              id="menuToggle"
+              type="button"
+              aria-label="Toggle navigation">
+        ☰
+      </button>
     </div>
   </header>
 
   <div class="dashboard-shell">
+
     <aside class="dashboard-sidebar" id="dashboardSidebar">
+
       <div class="sidebar-label">MENU</div>
-      <a class="sidebar-link active" href="student_dashboard.html"><span>▦</span> Overview</a>
-      <a class="sidebar-link" href="index.html#events"><span>✦</span> Explore events</a>
-      <a class="sidebar-link" href="my_registrations.html"><span>▤</span> My registrations</a>
+
+      <a class="sidebar-link active" href="student_dashboard.html">
+        <span>▦</span> Overview
+      </a>
+
+      <a class="sidebar-link" href="explore_events.html">
+        <span>✦</span> Explore events
+      </a>
+
+      <a class="sidebar-link" href="my_registrations.html">
+        <span>▤</span> My registrations
+      </a>
+
       <div class="sidebar-divider"></div>
+
       <div class="sidebar-label">ACCOUNT</div>
-      <a class="sidebar-link" href="#profile"><span>◉</span> My profile</a>
-      <a class="sidebar-link" href="index.html"><span>↪</span> Back to website</a>
+
+      <a class="sidebar-link" href="student_profile.html">
+        <span>◉</span> My profile
+      </a>
+
+      <a class="sidebar-link" href="index.html">
+        <span>↪</span> Back to website
+      </a>
+
       <div class="sidebar-help">
         <span class="help-sparkle">✦</span>
         <strong>Ready for something new?</strong>
         <p>Explore events and find your next experience.</p>
-        <a href="index.html#events">Explore events →</a>
+        <a href="explore_events.html">Explore events →</a>
       </div>
+
     </aside>
 
     <main class="dashboard-main">
+
       <section class="welcome-row">
         <div>
           <div class="dashboard-kicker">STUDENT DASHBOARD</div>
           <h1>Welcome back, <span>Adithya.</span></h1>
           <p>Here's what's happening with your events.</p>
         </div>
-        <a class="dashboard-primary" href="index.html#events">Explore events <span>↗</span></a>
+
+        <a class="dashboard-primary" href="explore_events.html">
+          Explore events <span>↗</span>
+        </a>
       </section>
 
       <section class="stats-grid" aria-label="Registration summary">
+
         <article class="stat-card">
           <div class="stat-icon purple-icon">▤</div>
           <span class="stat-label">TOTAL REGISTRATIONS</span>
           <strong class="stat-number">03</strong>
           <small>Events you've joined</small>
         </article>
+
         <article class="stat-card">
           <div class="stat-icon teal-icon">◷</div>
           <span class="stat-label">UPCOMING EVENTS</span>
           <strong class="stat-number">02</strong>
           <small>Coming up next</small>
         </article>
+
         <article class="stat-card">
           <div class="stat-icon orange-icon">✦</div>
           <span class="stat-label">COMPLETED EVENTS</span>
           <strong class="stat-number">01</strong>
           <small>Experiences attended</small>
         </article>
+
       </section>
 
       <section class="dashboard-content-grid">
+
         <div class="dashboard-section upcoming-section">
+
           <div class="section-title-row">
-            <div><span class="dashboard-kicker">DON'T MISS OUT</span><h2>Upcoming events</h2></div>
-            <a href="index.html#events" class="subtle-link">View all →</a>
+            <div>
+              <span class="dashboard-kicker">DON'T MISS OUT</span>
+              <h2>Upcoming events</h2>
+            </div>
+
+            <a href="explore_events.html" class="subtle-link">
+              View all →
+            </a>
           </div>
 
           <article class="dashboard-event-card">
-            <div class="dashboard-event-art event-art-tech"><span>TECH</span><strong>01</strong></div>
+
+            <div class="dashboard-event-art event-art-tech">
+              <span>TECH</span>
+              <strong>01</strong>
+            </div>
+
             <div class="dashboard-event-info">
               <span class="event-status status-upcoming">UPCOMING</span>
               <h3>Innovation &amp; Technology Summit</h3>
-              <p>⌖ Venue to be announced <span>•</span> Date to be announced</p>
-              <a href="event_details.html" class="text-action">View event details →</a>
+              <p>
+                ⌖ Venue to be announced
+                <span>•</span>
+                Date to be announced
+              </p>
+
+              <a href="event_details.html?event=tech-innovation-summit"
+                 class="text-action">
+                View event details →
+              </a>
             </div>
+
           </article>
 
           <article class="dashboard-event-card">
-            <div class="dashboard-event-art event-art-culture"><span>CULTURE</span><strong>02</strong></div>
+
+            <div class="dashboard-event-art event-art-culture">
+              <span>CULTURE</span>
+              <strong>02</strong>
+            </div>
+
             <div class="dashboard-event-info">
               <span class="event-status status-upcoming">UPCOMING</span>
               <h3>Colours of Culture Fest</h3>
-              <p>⌖ Venue to be announced <span>•</span> Date to be announced</p>
-              <a href="event_details.html" class="text-action">View event details →</a>
+              <p>
+                ⌖ Venue to be announced
+                <span>•</span>
+                Date to be announced
+              </p>
+
+              <a href="event_details.html?event=campus-cultural-fest"
+                 class="text-action">
+                View event details →
+              </a>
             </div>
+
           </article>
+
         </div>
 
         <aside class="dashboard-side-column">
+
           <section class="quick-card">
             <span class="dashboard-kicker">QUICK ACCESS</span>
             <h2>Your EventHub</h2>
-            <a href="my_registrations.html" class="quick-link"><span class="quick-icon">▤</span><span><strong>My registrations</strong><small>Review the events you've joined</small></span><b>→</b></a>
-            <a href="index.html#events" class="quick-link"><span class="quick-icon">✦</span><span><strong>Discover events</strong><small>Find something interesting</small></span><b>→</b></a>
-            <a href="#profile" class="quick-link"><span class="quick-icon">◉</span><span><strong>My profile</strong><small>View your student details</small></span><b>→</b></a>
+
+            <a href="my_registrations.html" class="quick-link">
+              <span class="quick-icon">▤</span>
+              <span>
+                <strong>My registrations</strong>
+                <small>Review the events you've joined</small>
+              </span>
+              <b>→</b>
+            </a>
+
+            <a href="explore_events.html" class="quick-link">
+              <span class="quick-icon">✦</span>
+              <span>
+                <strong>Discover events</strong>
+                <small>Find something interesting</small>
+              </span>
+              <b>→</b>
+            </a>
+
+            <a href="student_profile.html" class="quick-link">
+              <span class="quick-icon">◉</span>
+              <span>
+                <strong>My profile</strong>
+                <small>View your student details</small>
+              </span>
+              <b>→</b>
+            </a>
+
           </section>
 
           <section class="tip-card">
             <div class="tip-star">✦</div>
-            <span> A LITTLE INSPIRATION</span>
+            <span>A LITTLE INSPIRATION</span>
             <h3>Make time for experiences that matter.</h3>
-            <a href="index.html#events">Find your next event ↗</a>
+            <a href="explore_events.html">Find your next event ↗</a>
           </section>
+
         </aside>
+
       </section>
 
       <section class="recent-section">
+
         <div class="section-title-row">
-          <div><span class="dashboard-kicker">YOUR ACTIVITY</span><h2>Recent registrations</h2></div>
-          <a href="my_registrations.html" class="subtle-link">See all →</a>
+          <div>
+            <span class="dashboard-kicker">YOUR ACTIVITY</span>
+            <h2>Recent registrations</h2>
+          </div>
+
+          <a href="my_registrations.html" class="subtle-link">
+            See all →
+          </a>
         </div>
+
         <div class="recent-table-wrap">
+
           <table class="recent-table">
-            <thead><tr><th>EVENT</th><th>REGISTRATION DATE</th><th>STATUS</th><th></th></tr></thead>
+
+            <thead>
+              <tr>
+                <th>EVENT</th>
+                <th>REGISTRATION DATE</th>
+                <th>STATUS</th>
+                <th></th>
+              </tr>
+            </thead>
+
             <tbody>
-              <tr><td><strong>Innovation &amp; Technology Summit</strong><small>Technology</small></td><td>Sample record</td><td><span class="table-status confirmed">Confirmed</span></td><td><a href="event_details.html">View</a></td></tr>
-              <tr><td><strong>Colours of Culture Fest</strong><small>Culture</small></td><td>Sample record</td><td><span class="table-status confirmed">Confirmed</span></td><td><a href="event_details.html">View</a></td></tr>
-              <tr><td><strong>Creative Skills Workshop</strong><small>Workshop</small></td><td>Sample record</td><td><span class="table-status completed">Completed</span></td><td><a href="event_details.html">View</a></td></tr>
+
+              <tr>
+                <td>
+                  <strong>Innovation &amp; Technology Summit</strong>
+                  <small>Technology</small>
+                </td>
+                <td>Sample record</td>
+                <td>
+                  <span class="table-status confirmed">Confirmed</span>
+                </td>
+                <td>
+                  <a href="event_details.html?event=tech-innovation-summit">
+                    View
+                  </a>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <strong>Colours of Culture Fest</strong>
+                  <small>Culture</small>
+                </td>
+                <td>Sample record</td>
+                <td>
+                  <span class="table-status confirmed">Confirmed</span>
+                </td>
+                <td>
+                  <a href="event_details.html?event=campus-cultural-fest">
+                    View
+                  </a>
+                </td>
+              </tr>
+
+              <tr>
+                <td>
+                  <strong>Creative Skills Workshop</strong>
+                  <small>Workshop</small>
+                </td>
+                <td>Sample record</td>
+                <td>
+                  <span class="table-status completed">Completed</span>
+                </td>
+                <td>
+                  <a href="event_details.html?event=ui-ux-design-workshop">
+                    View
+                  </a>
+                </td>
+              </tr>
+
             </tbody>
+
           </table>
+
         </div>
-        <p class="sample-data-note">Preview data only. Student details, event counts and registrations will be supplied by the backend/database during integration.</p>
+
+        <p class="sample-data-note">
+          Preview data only. Student details, event counts and registrations
+          will be supplied by the backend/database during integration.
+        </p>
+
       </section>
 
       <footer class="dashboard-footer">
         <span>EventHub · Event Management System</span>
         <a href="index.html">Back to homepage</a>
       </footer>
+
     </main>
   </div>
 
   <script src="../static/js/dashboard.js"></script>
+
 </body>
 </html>
