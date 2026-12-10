@@ -1,32 +1,41 @@
-/* =========================================
-   EVENTHUB - COMMON DESIGN SYSTEM
-   Shared by all 15 frontend pages
-========================================= */
+/* ==========================================
+   EVENTHUB - MASTER DESIGN SYSTEM
+   Common design across all frontend pages
+========================================== */
 
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
 
 :root {
-    --eh-purple: #7258e8;
-    --eh-purple-dark: #5b43d0;
-    --eh-lavender: #eeeaff;
+    --primary: #7258e8;
+    --purple: #7258e8;
+    --purple-dark: #5b43d0;
+    --dash-purple: #7258e8;
 
-    --eh-ink: #17172b;
-    --eh-muted: #707087;
+    --ink: #17172b;
+    --muted: #707087;
 
-    --eh-line: #e9e8f0;
-    --eh-surface: #ffffff;
-    --eh-background: #f7f6fb;
+    --line: #e9e8f0;
+    --surface: #ffffff;
+    --background: #f7f6fb;
 
-    --eh-dark: #17152d;
+    --dash-ink: #17172b;
+    --dash-muted: #707087;
+    --dash-border: #e9e8f0;
+    --dash-bg: #f7f6fb;
 
-    --eh-radius: 12px;
+    --hero: #17152d;
 }
-
-/* GLOBAL TYPOGRAPHY */
 
 * {
     box-sizing: border-box;
 }
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+/* 1. TYPOGRAPHY */
 
 body,
 button,
@@ -36,46 +45,33 @@ textarea {
     font-family: 'DM Sans', sans-serif !important;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6,
-.brand,
-.navbar-brand {
+h1, h2, h3, h4, h5, h6 {
     font-family: 'Manrope', sans-serif !important;
 }
 
-body {
-    color: var(--eh-ink);
-}
-
-html {
-    scroll-behavior: smooth;
-    scroll-padding-top: 90px;
-}
-
-/* COMMON BRAND */
+/* 2. COMMON BRAND LOGO */
 
 .brand,
 .navbar-brand {
     font-family: 'Manrope', sans-serif !important;
     font-weight: 800 !important;
-    letter-spacing: -0.5px;
+    letter-spacing: -0.6px;
+    text-decoration: none !important;
 }
 
-.brand-mark,
+.brand > .brand-mark,
+.navbar-brand > .brand-icon,
+.navbar-brand > .brand-mark,
 .brand-icon {
     display: inline-grid !important;
     place-items: center !important;
 
-    width: 36px !important;
-    height: 36px !important;
+    width: 35px !important;
+    height: 35px !important;
+
+    flex-shrink: 0;
 
     border-radius: 11px !important;
-
-    color: #ffffff !important;
 
     background: linear-gradient(
         140deg,
@@ -83,92 +79,87 @@ html {
         #6046d5
     ) !important;
 
+    color: #ffffff !important;
+
     font-family: 'Manrope', sans-serif !important;
     font-weight: 800 !important;
 }
 
 .brand-accent {
-    color: var(--eh-purple) !important;
+    color: var(--primary) !important;
 }
 
-/* COMMON LINKS */
+/* 3. COMMON HEADER AND NAVIGATION */
 
-a {
-    transition: color 0.2s ease,
-                background 0.2s ease,
-                border-color 0.2s ease;
+.navbar,
+.site-header,
+.registrations-header,
+.dashboard-topbar {
+    background: #ffffff !important;
+    border-bottom: 1px solid var(--line) !important;
 }
 
-.brand,
-.sidebar .brand,
-.dashboard-sidebar .brand {
+.navbar {
+    box-shadow: none !important;
+}
+
+.navbar .nav-link,
+.auth-nav a,
+.top-nav a,
+.registrations-header nav a {
+    color: #707087 !important;
+    font-family: 'DM Sans', sans-serif !important;
+    font-size: 12px;
+    font-weight: 600 !important;
     text-decoration: none;
 }
 
-a:not(.btn):not(.brand):hover {
-    color: var(--eh-purple);
-}
-
-/* NAVIGATION */
-
-.site-navbar,
-.site-header,
-.registrations-header,
-.dashboard-topbar,
-.topbar {
-    border-bottom-color: var(--eh-line);
-}
-
 .navbar .nav-link:hover,
-.navbar .nav-link.active {
-    color: var(--eh-purple) !important;
-}
-
+.navbar .nav-link.active,
 .auth-nav a:hover,
-.top-nav a:hover {
-    color: var(--eh-purple) !important;
+.auth-nav a.nav-active,
+.top-nav a:hover,
+.registrations-header nav a:hover,
+.registrations-header nav a.active {
+    color: var(--primary) !important;
 }
 
-/* COMMON PRIMARY BUTTONS */
+/* 4. COMMON BUTTONS */
 
-.btn-primary-custom,
 .btn-primary,
+.btn-primary-custom,
+.primary-button,
 .primary-btn,
 .save-btn,
 .dashboard-primary,
 .explore-button,
 .create-button {
     color: #ffffff !important;
-
-    background: var(--eh-purple) !important;
-
-    border-color: var(--eh-purple) !important;
+    background: var(--primary) !important;
+    border-color: var(--primary) !important;
 
     border-radius: 9px !important;
 
     font-family: 'DM Sans', sans-serif !important;
     font-weight: 700 !important;
 
-    transition: all 0.2s ease;
+    transition: background 0.2s ease,
+                transform 0.2s ease;
 }
 
-.btn-primary-custom:hover,
 .btn-primary:hover,
+.btn-primary-custom:hover,
+.primary-button:hover,
 .primary-btn:hover,
 .save-btn:hover,
 .dashboard-primary:hover,
 .explore-button:hover,
 .create-button:hover {
     color: #ffffff !important;
-
-    background: var(--eh-purple-dark) !important;
-
-    border-color: var(--eh-purple-dark) !important;
-
+    background: var(--purple-dark) !important;
+    border-color: var(--purple-dark) !important;
     transform: translateY(-1px);
 }
-
-/* SECONDARY BUTTONS */
 
 .btn-login,
 .secondary-btn,
@@ -177,15 +168,73 @@ a:not(.btn):not(.brand):hover {
 .back-link {
     border-radius: 9px !important;
     font-family: 'DM Sans', sans-serif !important;
-    font-weight: 600 !important;
 }
 
-/* COMMON SIDEBAR THEME */
+/* 5. COMMON ACCENT COLOURS */
+
+.eyebrow,
+.page-kicker,
+.page-label,
+.panel-kicker,
+.top-kicker,
+.dashboard-kicker,
+.form-kicker,
+.nav-caption,
+.nav-label {
+    color: var(--primary) !important;
+}
+
+/* Keep the homepage hero text white */
+
+.hero-section {
+    background-color: var(--hero);
+    color: #ffffff;
+}
+
+.hero-section h1,
+.hero-section h2,
+.hero-section h3 {
+    color: #ffffff;
+}
+
+.hero-section .gradient-text {
+    background: linear-gradient(
+        100deg,
+        #c4b8ff,
+        #8e7aff 60%,
+        #d8a8ff
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+/* Keep dark promotional sections readable */
+
+.about-panel h2,
+.about-panel h3,
+.tip-card h3 {
+    color: #ffffff;
+}
+
+/* 6. COMMON PAGE ACCENTS */
+
+.heading-accent,
+.page-heading h1 span,
+.welcome-row h1 span,
+.welcome-row h2 span {
+    color: var(--primary) !important;
+}
+
+/* 7. COMMON SIDEBAR DESIGN */
 
 .sidebar,
 .dashboard-sidebar {
-    background: var(--eh-dark) !important;
-    color: #ffffff;
+    background: var(--hero) !important;
+    color: #ffffff !important;
+
+    border-right-color: rgba(255,255,255,0.10) !important;
 }
 
 .sidebar .brand,
@@ -197,17 +246,24 @@ a:not(.btn):not(.brand):hover {
     color: #aaa4c8 !important;
 }
 
-.side-link,
-.nav-link,
-.sidebar-link {
-    font-family: 'DM Sans', sans-serif !important;
-    font-weight: 600;
+.sidebar .admin-profile strong,
+.sidebar .sidebar-user strong,
+.sidebar .sidebar-user small {
+    color: #ffffff !important;
+}
+
+.sidebar .admin-profile small,
+.sidebar .nav-caption,
+.sidebar .nav-label,
+.dashboard-sidebar .sidebar-label {
+    color: #aaa4c8 !important;
 }
 
 .sidebar .side-link,
 .sidebar .nav-link,
 .dashboard-sidebar .sidebar-link {
-    color: #c1bdd4 !important;
+    color: #c5c0dc !important;
+    font-family: 'DM Sans', sans-serif !important;
 }
 
 .sidebar .side-link:hover,
@@ -223,40 +279,55 @@ a:not(.btn):not(.brand):hover {
 .sidebar .side-link.active,
 .sidebar .nav-link.active,
 .dashboard-sidebar .sidebar-link.active {
-    box-shadow: inset 3px 0 var(--eh-purple);
+    box-shadow: inset 3px 0 var(--primary);
 }
 
-/* COMMON HEADINGS */
-
-h1,
-h2,
-h3,
-h4,
-h5 {
-    color: var(--eh-ink);
-    font-weight: 800;
+.dashboard-sidebar .sidebar-divider {
+    background: rgba(255,255,255,0.13) !important;
 }
 
-.eyebrow,
-.page-kicker,
-.page-label,
-.panel-kicker,
-.top-kicker,
-.dashboard-kicker,
-.form-kicker {
-    color: var(--eh-purple) !important;
+.dashboard-sidebar .sidebar-help {
+    background: #211d3c !important;
+    border-color: #39315f !important;
 }
 
-/* PAGE ACCENT TEXT */
-
-.gradient-text,
-.heading-accent,
-.page-heading h1 span,
-.welcome-row h2 span {
-    color: var(--eh-purple) !important;
+.dashboard-sidebar .sidebar-help strong {
+    color: #ffffff !important;
 }
 
-/* COMMON CARDS */
+/* 8. COMMON ICON APPEARANCE */
+
+.stat-icon,
+.metric-icon,
+.quick-icon,
+.heading-icon,
+.edit-icon,
+.fact-icon,
+.summary-icon,
+.profile-avatar,
+.mini-avatar,
+.side-detail > span {
+    color: var(--primary) !important;
+    background: #eeeaff !important;
+}
+
+.stat-icon,
+.metric-icon,
+.quick-icon,
+.heading-icon,
+.edit-icon,
+.fact-icon,
+.summary-icon {
+    border-radius: 10px !important;
+}
+
+.sidebar .avatar,
+.dashboard-sidebar .avatar {
+    color: var(--primary) !important;
+    background: #eeeaff !important;
+}
+
+/* 9. COMMON CARDS */
 
 .stat-card,
 .content-panel,
@@ -270,60 +341,24 @@ h5 {
 .event-card,
 .auth-card,
 .registration-card {
-    border-color: var(--eh-line) !important;
+    border-color: var(--line);
     border-radius: 14px;
 }
 
-/* COMMON ICON CONTAINERS */
-
-.brand-mark,
-.brand-icon {
-    color: #ffffff !important;
-}
-
-.stat-icon,
-.summary-icon,
-.quick-icon,
-.heading-icon,
-.edit-icon,
-.mini-avatar,
-.side-detail > span,
-.profile-avatar,
-.top-avatar,
-.admin-profile .profile-avatar {
-    color: var(--eh-purple) !important;
-    background: var(--eh-lavender) !important;
-}
-
-.stat-icon,
-.summary-icon,
-.quick-icon,
-.heading-icon,
-.edit-icon {
-    border-radius: 10px !important;
-}
-
-/* SIDEBAR ICONS */
-
-.sidebar .side-link > span,
-.dashboard-sidebar .sidebar-link > span {
-    text-align: center;
-    font-size: 17px;
-}
-
-/* COMMON FORM CONTROLS */
+/* 10. FORM CONTROLS */
 
 input,
 select,
 textarea {
+    border-color: var(--line);
     border-radius: 8px;
-    border-color: var(--eh-line);
+    font-family: 'DM Sans', sans-serif !important;
 }
 
 input:focus,
 select:focus,
 textarea:focus {
-    border-color: var(--eh-purple) !important;
+    border-color: var(--primary) !important;
 
     box-shadow: 0 0 0 3px
         rgba(114, 88, 232, 0.13) !important;
@@ -331,15 +366,14 @@ textarea:focus {
     outline: none;
 }
 
-/* TABLE HEADINGS */
+/* 11. TABLES */
 
 table th {
     font-family: 'DM Sans', sans-serif !important;
     font-weight: 700;
-    letter-spacing: 0.7px;
 }
 
-/* COMMON STATUS BADGES */
+/* 12. STATUS LABELS */
 
 .status,
 .status-pill,
@@ -350,22 +384,68 @@ table th {
     font-weight: 700;
 }
 
-/* COMMON PAGE BACKGROUND */
+/* 13. EXPLORE PAGE - MATCH HOMEPAGE HERO */
 
-.auth-page,
-.dashboard-page,
-.registrations-page {
-    background-color: var(--eh-background);
+.explore-hero {
+    color: #ffffff !important;
+
+    background:
+        radial-gradient(
+            ellipse at 80% 15%,
+            rgba(111,82,215,.25),
+            transparent 33%
+        ),
+        radial-gradient(
+            ellipse at 12% 90%,
+            rgba(67,54,145,.20),
+            transparent 34%
+        ),
+        var(--hero) !important;
 }
 
-/* COMMON FOOTER */
+.explore-hero h1 {
+    color: #ffffff !important;
+}
 
+.explore-hero h1 span {
+    color: #a99aff !important;
+}
+
+.explore-hero .eyebrow {
+    color: #a99aff !important;
+}
+
+.explore-hero .hero-copy {
+    color: #b9b7ce !important;
+}
+
+/* 14. COMMON FOOTERS AND LINKS */
+
+.site-footer,
 .dashboard-footer,
-.site-footer {
-    border-color: var(--eh-line);
+.registrations-footer {
+    border-color: var(--line);
 }
 
-/* ACCESSIBILITY */
+.site-footer a,
+.dashboard-footer a,
+.registrations-footer a,
+.text-action,
+.text-link,
+.event-link {
+    color: var(--primary);
+}
+
+.site-footer a:hover,
+.dashboard-footer a:hover,
+.registrations-footer a:hover,
+.text-action:hover,
+.text-link:hover,
+.event-link:hover {
+    color: var(--purple-dark);
+}
+
+/* 15. ACCESSIBILITY */
 
 button,
 a,
@@ -377,16 +457,6 @@ textarea {
 
 button:focus-visible,
 a:focus-visible {
-    outline: 3px solid rgba(114, 88, 232, 0.35);
+    outline: 3px solid rgba(114, 88, 232, 0.30);
     outline-offset: 3px;
-}
-
-/* MOBILE */
-
-@media (max-width: 700px) {
-    .brand-mark,
-    .brand-icon {
-        width: 34px !important;
-        height: 34px !important;
-    }
 }

@@ -1,160 +1,26 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Explore Events | EventHub</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="../static/css/explore-events.css">
-<link rel="stylesheet" href="../static/css/site-theme.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Explore Events | EventHub</title>
+
+    <meta http-equiv="refresh" content="0;url=index.html#events">
 </head>
 <body>
-  <nav class="navbar navbar-expand-lg navbar-light bg-white border-bottom sticky-top">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="index.html"><span class="brand-mark">E</span> EventHub</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
-      <div class="collapse navbar-collapse" id="mainNav">
-        <div class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
-          <a class="nav-link" href="index.html">Home</a>
-          <a class="nav-link active" href="explore_events.html">Explore Events</a>
-          <a class="nav-link" href="my_registrations.html">My Registrations</a>
-          <a class="nav-link" href="student_dashboard.html">Dashboard</a>
-          <a class="btn btn-primary btn-sm px-3" href="login.html">Log in</a>
-        </div>
-      </div>
-    </div>
-  </nav>
 
-  <main>
-    <section class="explore-hero">
-      <div class="container">
-        <p class="eyebrow">DISCOVER WHAT'S HAPPENING</p>
-        <h1>Find your next <span>campus experience.</span></h1>
-        <p class="hero-copy">Explore workshops, festivals, competitions and more. Find something you love and be part of it.</p>
-        <div class="search-panel">
-          <span class="search-icon" aria-hidden="true">⌕</span>
-          <input id="eventSearch" type="search" placeholder="Search events, venues or keywords..." aria-label="Search events">
-          <button id="searchButton" class="btn btn-primary">Search</button>
-        </div>
-      </div>
-    </section>
+    <p>
+        Redirecting to EventHub events...
 
-    <section class="container py-5">
-      <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
-        <div>
-          <p class="eyebrow mb-2">THE CAMPUS CALENDAR</p>
-          <h2 class="section-title mb-1">Explore events</h2>
-          <p class="text-muted mb-0">Choose an event and make your day memorable.</p>
-        </div>
-        <div class="result-count"><strong id="resultCount">6</strong> events found</div>
-      </div>
+        <a href="index.html#events">
+            Click here to view events.
+        </a>
+    </p>
 
-      <div class="filter-bar mb-4">
-        <div class="category-filters" role="group" aria-label="Filter events by category">
-          <button class="filter-chip active" data-category="all">All events</button>
-          <button class="filter-chip" data-category="technology">Technology</button>
-          <button class="filter-chip" data-category="workshop">Workshops</button>
-          <button class="filter-chip" data-category="cultural">Cultural</button>
-          <button class="filter-chip" data-category="sports">Sports</button>
-        </div>
-        <select id="sortEvents" class="form-select sort-select" aria-label="Sort events">
-          <option value="soonest">Date: soonest first</option>
-          <option value="latest">Date: latest first</option>
-          <option value="name">Name: A to Z</option>
-        </select>
-      </div>
+    <script>
+        window.location.replace('index.html#events');
+    </script>
 
-      <div class="row g-4" id="eventGrid">
-        <div class="col-md-6 col-xl-4 event-item" data-category="technology" data-date="2026-12-18" data-name="Tech Innovation Summit">
-          <article class="event-card">
-            <div class="event-art art-tech"><span class="art-icon">⌘</span><span class="art-label">TECHNOLOGY</span></div>
-            <div class="event-content">
-              <div class="event-date"><span>DEC</span><strong>18</strong></div>
-              <div class="event-info"><h3>Tech Innovation Summit</h3><p>Explore emerging technologies, AI and the future of innovation.</p></div>
-              <div class="event-meta"><span>◷ 10:00 AM</span><span>⌖ Main Auditorium</span></div>
-              <a class="event-link" href="event_details.html?event=tech-innovation-summit">View event <span>→</span></a>
-            </div>
-          </article>
-        </div>
-
-        <div class="col-md-6 col-xl-4 event-item" data-category="workshop" data-date="2026-12-20" data-name="UI/UX Design Workshop">
-          <article class="event-card">
-            <div class="event-art art-design"><span class="art-icon">✳</span><span class="art-label">WORKSHOP</span></div>
-            <div class="event-content">
-              <div class="event-date"><span>DEC</span><strong>20</strong></div>
-              <div class="event-info"><h3>UI/UX Design Workshop</h3><p>Learn the foundations of user-centred design through hands-on activities.</p></div>
-              <div class="event-meta"><span>◷ 2:00 PM</span><span>⌖ Design Lab</span></div>
-              <a class="event-link" href="event_details.html?event=ui-ux-design-workshop">View event <span>→</span></a>
-            </div>
-          </article>
-        </div>
-
-        <div class="col-md-6 col-xl-4 event-item" data-category="cultural" data-date="2026-12-22" data-name="Campus Cultural Fest">
-          <article class="event-card">
-            <div class="event-art art-culture"><span class="art-icon">♫</span><span class="art-label">CULTURAL</span></div>
-            <div class="event-content">
-              <div class="event-date"><span>DEC</span><strong>22</strong></div>
-              <div class="event-info"><h3>Campus Cultural Fest</h3><p>A celebration of music, dance, creativity and campus community.</p></div>
-              <div class="event-meta"><span>◷ 5:00 PM</span><span>⌖ Open Air Theatre</span></div>
-              <a class="event-link" href="event_details.html?event=campus-cultural-fest">View event <span>→</span></a>
-            </div>
-          </article>
-        </div>
-
-        <div class="col-md-6 col-xl-4 event-item" data-category="sports" data-date="2026-12-24" data-name="Inter-Department Football">
-          <article class="event-card">
-            <div class="event-art art-sports"><span class="art-icon">⚽</span><span class="art-label">SPORTS</span></div>
-            <div class="event-content">
-              <div class="event-date"><span>DEC</span><strong>24</strong></div>
-              <div class="event-info"><h3>Inter-Department Football</h3><p>Bring your team spirit and cheer for your department.</p></div>
-              <div class="event-meta"><span>◷ 9:00 AM</span><span>⌖ College Ground</span></div>
-              <a class="event-link" href="event_details.html?event=inter-department-football">View event <span>→</span></a>
-            </div>
-          </article>
-        </div>
-
-        <div class="col-md-6 col-xl-4 event-item" data-category="technology" data-date="2027-01-08" data-name="CodeSprint Hackathon">
-          <article class="event-card">
-            <div class="event-art art-code"><span class="art-icon">{ }</span><span class="art-label">TECHNOLOGY</span></div>
-            <div class="event-content">
-              <div class="event-date"><span>JAN</span><strong>08</strong></div>
-              <div class="event-info"><h3>CodeSprint Hackathon</h3><p>Collaborate, build a prototype and turn your ideas into solutions.</p></div>
-              <div class="event-meta"><span>◷ 8:30 AM</span><span>⌖ Computer Centre</span></div>
-              <a class="event-link" href="event_details.html?event=codesprint-hackathon">View event <span>→</span></a>
-            </div>
-          </article>
-        </div>
-
-        <div class="col-md-6 col-xl-4 event-item" data-category="workshop" data-date="2027-01-12" data-name="Career Readiness Session">
-          <article class="event-card">
-            <div class="event-art art-career"><span class="art-icon">↗</span><span class="art-label">WORKSHOP</span></div>
-            <div class="event-content">
-              <div class="event-date"><span>JAN</span><strong>12</strong></div>
-              <div class="event-info"><h3>Career Readiness Session</h3><p>Get practical guidance on resumes, interviews and career planning.</p></div>
-              <div class="event-meta"><span>◷ 11:00 AM</span><span>⌖ Seminar Hall</span></div>
-              <a class="event-link" href="event_details.html?event=career-readiness-session">View event <span>→</span></a>
-            </div>
-          </article>
-        </div>
-      </div>
-
-      <div id="emptyState" class="empty-state d-none">
-        <div class="empty-icon">⌕</div>
-        <h3>No events found</h3>
-        <p>Try another search term or select a different category.</p>
-        <button id="clearFilters" class="btn btn-outline-primary">Clear filters</button>
-      </div>
-    </section>
-  </main>
-
-  <footer class="site-footer">
-    <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
-      <span>© 2026 EventHub. Campus events, all in one place.</span>
-      <a href="index.html">Back to home ↑</a>
-    </div>
-  </footer>
-
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
-  <script src="../static/js/explore-events.js"></script>
 </body>
 </html>
