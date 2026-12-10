@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile | EventHub</title>
+  <link rel="stylesheet" href="../static/css/student-profile.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="index.html"><span class="brand-mark">E</span>EventHub</a>
+  <nav class="top-nav">
+    <a href="student_dashboard.html">Dashboard</a>
+    <a href="explore_events.html">Explore events</a>
+    <a href="my_registrations.html">My registrations</a>
+  </nav>
+  <a class="user-chip" href="student_profile.html"><span class="mini-avatar">A</span><span>My profile</span></a>
+</header>
+
+<main class="page">
+  <div class="page-heading">
+    <div><span class="eyebrow">ACCOUNT</span><h1>My profile</h1><p>Manage your personal and academic information.</p></div>
+    <a class="back-link" href="student_dashboard.html">← Back to dashboard</a>
+  </div>
+
+  <section class="profile-layout">
+    <aside class="profile-card">
+      <div class="cover"></div>
+      <div class="profile-avatar" id="avatarPreview">A</div>
+      <h2 id="displayName">Adithya Ram</h2>
+      <p id="displayUsn">1BM25AI011</p>
+      <span class="student-badge">Student account</span>
+      <div class="profile-divider"></div>
+      <div class="side-detail"><span>✉</span><div><small>Email</small><strong id="displayEmail">adithya@example.edu</strong></div></div>
+      <div class="side-detail"><span>⌂</span><div><small>Department</small><strong id="displayDepartment">Artificial Intelligence & ML</strong></div></div>
+      <div class="side-detail"><span>▣</span><div><small>Account status</small><strong class="active-status">Active</strong></div></div>
+      <a class="registrations-link" href="my_registrations.html">View my registrations →</a>
+    </aside>
+
+    <section class="form-card">
+      <div class="form-heading"><div><h2>Personal information</h2><p>Keep your details up to date for event registrations.</p></div><span class="edit-icon">✎</span></div>
+      <form id="profileForm">
+        <div class="form-grid">
+          <label>Full name<input id="fullName" name="fullName" value="Adithya Ram" required maxlength="70"></label>
+          <label>USN<input id="usn" name="usn" value="1BM25AI011" required maxlength="20"></label>
+          <label>Email address<input id="email" name="email" type="email" value="adithya@example.edu" required></label>
+          <label>Phone number<input id="phone" name="phone" type="tel" placeholder="Enter phone number" pattern="[0-9+() -]{7,18}"></label>
+          <label>Department<select id="department" name="department" required><option>Artificial Intelligence & ML</option><option>Computer Science</option><option>Information Science</option><option>Electronics & Communication</option><option>Mechanical Engineering</option><option>Civil Engineering</option><option>Other</option></select></label>
+          <label>Semester<select id="semester" name="semester"><option value="">Select semester</option><option>1st Semester</option><option>2nd Semester</option><option>3rd Semester</option><option>4th Semester</option><option>5th Semester</option><option>6th Semester</option><option>7th Semester</option><option>8th Semester</option></select></label>
+        </div>
+        <div class="form-actions"><button type="reset" class="cancel-btn">Reset</button><button type="submit" class="save-btn">Save changes</button></div>
+      </form>
+      <div class="security-box"><span>♢</span><div><strong>Account security</strong><p>For password changes or account recovery, contact the EventHub administrator. Authentication will be connected by the backend team.</p></div></div>
+    </section>
+  </section>
+  <p class="demo-note">Frontend preview only. Profile edits are displayed in this browser session and are not saved to the database.</p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="../static/js/student-profile.js"></script>
+</body>
+</html>
